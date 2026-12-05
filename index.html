@@ -411,4 +411,10 @@ addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const r=
  if(k==="t"||k==="T")theme();else if(k==="r"||k==="R")location.hash="#random";
  else if(r[0]==="archive"&&/^[1-6]$/.test(k)){const b=$(`.dn button[data-n="${k}"]`);if(b)b.click()}
  else if(r[0]==="space"&&window.__sp)window.__sp.key(k);
- else if(r[0]==="project"){const i=W.findIndex(x=>x.k===r[1]&&x.i===r[2]);if(k==="ArrowRight")location.hash=href(W[(i+1)%W.length]);if(k==="ArrowLeft")location.hash=href(W[(i-1+W.length)%W.length]);if(k==="Escape")loca
+ else if(r[0]==="project"){const i=W.findIndex(x=>x.k===r[1]&&x.i===r[2]);if(k==="ArrowRight")location.hash=href(W[(i+1)%W.length]);if(k==="ArrowLeft")location.hash=href(W[(i-1+W.length)%W.length]);if(k==="Escape")location.hash="#c-"+(r[1]+1)}});
+const pv=$("#pv");let x=0,y=0,vx=0,vy=0;addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY});
+(function m(){vx+=(x-vx)*.2;vy+=(y-vy)*.2;pv.style.transform=`translate(${Math.min(vx+20,innerWidth-pv.offsetWidth-12)}px,${Math.max(44,Math.min(vy-pv.offsetHeight/2,innerHeight-pv.offsetHeight-12))}px)`;requestAnimationFrame(m)})();
+route();window.__ready=true;
+</script>
+</body>
+</html>
